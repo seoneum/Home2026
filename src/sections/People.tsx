@@ -177,8 +177,8 @@ export function People() {
         <div className="rounded-2xl border border-border bg-card p-5 shadow-[0_6px_16px_rgba(0,0,0,0.08)] sm:p-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
             <div className="md:pr-6">
-              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                Principal Investigators
+              <h3 className="text-xs font-semibold text-muted-foreground">
+                Principal investigators
               </h3>
               <ul className="mt-3 flex flex-col gap-1">
                 {pis.map((pi) => {
@@ -212,8 +212,8 @@ export function People() {
             </div>
 
             <div className="border-t border-border pt-5 md:border-t-0 md:px-6 md:pt-0">
-              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                Team Leader
+              <h3 className="text-xs font-semibold text-muted-foreground">
+                Team leader
               </h3>
               {leader !== undefined && (
                 <p className="mt-3 text-base font-semibold text-foreground">
@@ -223,7 +223,7 @@ export function People() {
             </div>
 
             <div className="border-t border-border pt-5 md:border-t-0 md:pt-0 md:pl-6">
-              <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <h3 className="text-xs font-semibold text-muted-foreground">
                 Contact
               </h3>
               {contactPerson !== null ? (

@@ -63,7 +63,7 @@ export function Publications() {
                         {item.authors},
                       </span>{" "}
                       &ldquo;
-                      <span className="font-semibold text-[#222222]">
+                      <span className="font-semibold text-foreground">
                         {item.title}
                       </span>
                       ,&rdquo;{" "}

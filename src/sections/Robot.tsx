@@ -125,13 +125,13 @@ export function Robot() {
                 <TableRow>
                   <TableHead
                     scope="col"
-                    className="w-36 text-xs font-semibold tracking-wide text-muted-foreground uppercase sm:w-44"
+                    className="w-36 text-xs font-semibold text-muted-foreground sm:w-44"
                   >
                     Component
                   </TableHead>
                   <TableHead
                     scope="col"
-                    className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                    className="text-xs font-semibold text-muted-foreground"
                   >
                     Specification
                   </TableHead>

@@ -39,7 +39,7 @@ const ACTIVITY_META: Record<Activity, { label: string; className: string }> = {
   },
   inactive: {
     label: "Inactive",
-    className: "border-slate-300 bg-slate-100 text-slate-700",
+    className: "border-border bg-muted text-muted-foreground",
   },
 }
 
@@ -64,7 +64,7 @@ function RepoCardContent({ repo, asOf }: { repo: Repo; asOf: Date }) {
       <div className="mb-2 flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <GitHubIcon className="size-5 shrink-0 text-primary" />
-          <h3 className="min-w-0 break-words text-base font-semibold text-[#222222] sm:text-lg">
+          <h3 className="min-w-0 break-words text-base font-semibold text-foreground sm:text-lg">
             {repo.name}
           </h3>
         </div>

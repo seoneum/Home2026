@@ -94,7 +94,7 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Team Description Paper (PDF)"
-              className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[13px] font-semibold text-primary-dark transition-colors duration-200 hover:bg-white/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-2.5 xl:text-sm"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[13px] font-semibold text-primary-dark transition-colors duration-200 hover:bg-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-2.5 xl:text-sm"
             >
               <FileText className="size-4 shrink-0" aria-hidden="true" />
               <span>TDP</span>

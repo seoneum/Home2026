@@ -42,6 +42,10 @@ function formatScore(value: number): string {
 
 function ResultCard({ result }: { result: TeamResult }) {
   const rawTotal = result.scores.reduce((sum, item) => sum + item.raw, 0)
+  const rankingLabel =
+    result.place !== null
+      ? `${formatOrdinal(result.place)}${result.of !== null ? ` of ${result.of}` : ""}`
+      : null
 
   return (
     <article className="rounded-2xl border border-border border-l-[3px] border-l-accent-brand bg-card p-5 shadow-[0_6px_16px_rgba(0,0,0,0.08)] sm:p-7">
@@ -98,15 +102,15 @@ function ResultCard({ result }: { result: TeamResult }) {
               <TableRow>
                 <TableHead
                   scope="col"
-                  className="text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                  className="text-xs font-semibold text-muted-foreground"
                 >
                   Test
                 </TableHead>
                 <TableHead
                   scope="col"
-                  className="text-right text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+                  className="text-right text-xs font-semibold text-muted-foreground"
                 >
-                  Raw Score
+                  Raw score
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -133,6 +137,11 @@ function ResultCard({ result }: { result: TeamResult }) {
               </TableRow>
             </TableFooter>
           </Table>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Raw scores per test. The official ranking
+            {rankingLabel !== null ? ` (${rankingLabel})` : ""} uses normalized
+            scores — see the official scoreboard.
+          </p>
         </div>
       )}
 
