@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';
+import { domAnimation, LazyMotion, m, MotionConfig, type Easing, type MotionStyle, type Transition } from 'motion/react';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { usePrefersReducedMotion } from '@/lib/media';
 
@@ -389,7 +389,7 @@ const BlurText = ({
       : pieceStyle;
 
     return (
-      <motion.span
+      <m.span
         aria-hidden="true"
         key={piece.key}
         className="inline-block will-change-[transform,filter,opacity]"
@@ -399,7 +399,7 @@ const BlurText = ({
         transition={transition}
       >
         {piece.content}
-      </motion.span>
+      </m.span>
     );
   };
 
@@ -424,30 +424,32 @@ const BlurText = ({
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <Tag
-        ref={(node: HTMLElement | null) => {
-          ref.current = node;
-        }}
-        className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
-        style={{ color }}
-        onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
-        onClick={trigger === 'click' ? replay : undefined}
-      >
-        <span className="sr-only select-none">{text}</span>
-        {groups.map((indices, w) => (
-          <span
-            key={`word-${w}`}
-            className="inline-flex"
-            style={wordStyle(w)}
-            onPointerEnter={focusOnHover ? () => setFocusWord(w) : undefined}
-            onPointerLeave={focusOnHover ? () => setFocusWord(-1) : undefined}
-          >
-            {indices.map(renderPiece)}
-          </span>
-        ))}
-      </Tag>
-    </MotionConfig>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <Tag
+          ref={(node: HTMLElement | null) => {
+            ref.current = node;
+          }}
+          className={`blur-text flex flex-wrap ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
+          style={{ color }}
+          onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
+          onClick={trigger === 'click' ? replay : undefined}
+        >
+          <span className="sr-only select-none">{text}</span>
+          {groups.map((indices, w) => (
+            <span
+              key={`word-${w}`}
+              className="inline-flex"
+              style={wordStyle(w)}
+              onPointerEnter={focusOnHover ? () => setFocusWord(w) : undefined}
+              onPointerLeave={focusOnHover ? () => setFocusWord(-1) : undefined}
+            >
+              {indices.map(renderPiece)}
+            </span>
+          ))}
+        </Tag>
+      </MotionConfig>
+    </LazyMotion>
   );
 };
 

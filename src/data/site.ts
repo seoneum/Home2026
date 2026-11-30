@@ -33,6 +33,8 @@ export interface NavItem {
 export const NAV: NavItem[] = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
+  { label: "Robot", id: "robot" },
+  { label: "Results", id: "results" },
   { label: "People", id: "people" },
   { label: "Publication", id: "publication" },
   { label: "Open Source", id: "open-source" },

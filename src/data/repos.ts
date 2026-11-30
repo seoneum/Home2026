@@ -9,6 +9,16 @@ export type RepoCategory =
   | "HRI"
   | "Tools"
 
+export const REPO_CATEGORIES: readonly RepoCategory[] = [
+  "Simulation & Learning",
+  "Datasets",
+  "Manipulation",
+  "Navigation",
+  "Perception",
+  "HRI",
+  "Tools",
+]
+
 export const REPO_CATALOG: Record<string, RepoCategory> = {
   "rby1-isaacsim-ros2": "Simulation & Learning",
   "rby1-mujoco-ros2": "Simulation & Learning",

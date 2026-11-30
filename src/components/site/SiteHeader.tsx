@@ -50,19 +50,19 @@ export function SiteHeader() {
       className="fixed inset-x-0 top-0 z-40 h-16 border-b border-primary/15 backdrop-blur-md md:h-[72px]"
       style={{ background: "var(--bg-gradient-header)" }}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 xl:px-10">
         <a
           href="#home"
-          className="inline-flex min-h-11 shrink-0 items-center rounded-md text-lg font-bold tracking-[-0.015em] text-black transition-colors duration-200 hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-[1.45rem]"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-md text-lg font-bold tracking-[-0.015em] text-black transition-colors duration-200 hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:text-[1.45rem]"
         >
           {SITE.name}
         </a>
 
-        {/* Desktop navigation (>= 768px) */}
-        <div className="hidden items-center gap-0.5 md:flex lg:gap-1">
+        {/* Desktop navigation (>= 1024px) */}
+        <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-0.5 lg:gap-1"
+            className="flex items-center gap-0.5 xl:gap-1"
           >
             {NAV.map((item) => {
               const isActive = activeId === item.id
@@ -72,9 +72,9 @@ export function SiteHeader() {
                   href={`#${item.id}`}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative inline-flex min-h-11 items-center rounded-md px-2 text-[13px] font-medium whitespace-nowrap text-foreground transition-colors duration-200 hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-3 lg:text-base",
+                    "relative inline-flex min-h-11 items-center rounded-md px-2 text-[13px] font-medium whitespace-nowrap text-foreground transition-colors duration-200 hover:text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-2.5 xl:text-[15px]",
                     isActive &&
-                      "font-semibold text-primary-dark after:absolute after:inset-x-2 after:bottom-2 after:h-0.5 after:rounded-full after:bg-accent-brand lg:after:inset-x-3"
+                      "font-semibold text-primary-dark after:absolute after:inset-x-2 after:bottom-2 after:h-0.5 after:rounded-full after:bg-accent-brand xl:after:inset-x-2.5"
                   )}
                 >
                   {item.label}
@@ -85,16 +85,16 @@ export function SiteHeader() {
 
           <span
             aria-hidden="true"
-            className="mx-1 h-5 w-px bg-primary-dark/20 lg:mx-2"
+            className="mx-1 h-5 w-px bg-primary-dark/20 xl:mx-2"
           />
 
-          <div className="flex items-center gap-0.5 lg:gap-1">
+          <div className="flex items-center gap-0.5 xl:gap-1">
             <a
               href={assetUrl(SITE.tdpPath)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Team Description Paper (PDF)"
-              className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[13px] font-semibold text-primary-dark transition-colors duration-200 hover:bg-white/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-2.5 lg:text-sm"
+              className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-[13px] font-semibold text-primary-dark transition-colors duration-200 hover:bg-white/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-2.5 xl:text-sm"
             >
               <FileText className="size-4 shrink-0" aria-hidden="true" />
               <span>TDP</span>
@@ -122,8 +122,8 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Mobile drawer (< 768px) */}
-        <div className="flex items-center md:hidden">
+        {/* Mobile drawer (< 1024px) */}
+        <div className="flex items-center lg:hidden">
           <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button
@@ -146,7 +146,7 @@ export function SiteHeader() {
 
               <nav
                 aria-label="Mobile navigation"
-                className="flex flex-col gap-1 px-4 py-2"
+                className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-2"
               >
                 {NAV.map((item) => {
                   const isActive = activeId === item.id

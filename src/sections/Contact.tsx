@@ -81,14 +81,13 @@ export function Contact() {
               href={SITE.robocupAtHome}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline transition-colors duration-150 hover:text-primary"
+              className="inline-flex min-h-11 items-center underline transition-colors duration-150 hover:text-primary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0"
             >
               RoboCup@Home
             </a>
           </p>
-          <p className="tabular-nums">
-            License: see each repository · Last updated {SITE.lastUpdated}
-          </p>
+          <p>License: see each repository</p>
+          <p className="tabular-nums">Last updated {SITE.lastUpdated}</p>
         </div>
       </div>
     </footer>
