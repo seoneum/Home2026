@@ -179,7 +179,7 @@ export const PEOPLE: Record<PersonId, Person> = {
   },
   "seoneum-kim": {
     id: "seoneum-kim",
-    name: "Seon Uem Kim",
+    name: "Seoneum Kim",
     degree: null,
     photo: null,
     labId: null,
