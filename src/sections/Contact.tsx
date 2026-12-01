@@ -87,7 +87,6 @@ export function Contact() {
             </a>
           </p>
           <p>License: see each repository</p>
-          <p className="tabular-nums">Last updated {SITE.lastUpdated}</p>
         </div>
       </div>
     </footer>

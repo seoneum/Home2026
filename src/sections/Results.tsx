@@ -1,22 +1,7 @@
-import { ArrowUpRight, Award, Calendar, MapPin } from "lucide-react"
+import { ArrowUpRight, Calendar, MapPin } from "lucide-react"
 
 import { SectionHeading } from "@/components/site/SectionHeading"
-import { Badge } from "@/components/ui/badge"
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
-import {
-  MEMBER_LAB_AWARDS,
-  TEAM_RESULTS,
-  type TeamResult,
-} from "@/data/results"
+import { TEAM_RESULTS, type TeamResult } from "@/data/results"
 
 function formatOrdinal(n: number): string {
   const mod100 = n % 100
@@ -35,18 +20,7 @@ function formatOrdinal(n: number): string {
   }
 }
 
-function formatScore(value: number): string {
-  const rounded = Math.round(value * 10) / 10
-  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)
-}
-
 function ResultCard({ result }: { result: TeamResult }) {
-  const rawTotal = result.scores.reduce((sum, item) => sum + item.raw, 0)
-  const rankingLabel =
-    result.place !== null
-      ? `${formatOrdinal(result.place)}${result.of !== null ? ` of ${result.of}` : ""}`
-      : null
-
   return (
     <article className="rounded-2xl border border-border border-l-[3px] border-l-accent-brand bg-card p-5 shadow-[0_6px_16px_rgba(0,0,0,0.08)] sm:p-7">
       <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-start sm:justify-between">
@@ -72,78 +46,12 @@ function ResultCard({ result }: { result: TeamResult }) {
           </div>
         </div>
 
-        {(result.place !== null || result.finals) && (
-          <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end sm:gap-2">
-            {result.place !== null && (
-              <p className="text-3xl leading-none font-bold tracking-[-0.02em] text-primary tabular-nums sm:text-4xl">
-                {formatOrdinal(result.place)}
-                {result.of !== null ? ` of ${result.of}` : ""}
-              </p>
-            )}
-            {result.finals && (
-              <Badge
-                variant="outline"
-                className="h-6 border-primary/25 bg-accent px-2.5 text-xs font-semibold text-accent-foreground"
-              >
-                Finals
-              </Badge>
-            )}
-          </div>
+        {result.place !== null && (
+          <p className="shrink-0 text-3xl leading-none font-bold tracking-[-0.02em] text-primary tabular-nums sm:text-4xl">
+            {formatOrdinal(result.place)} place
+          </p>
         )}
       </div>
-
-      {result.scores.length > 0 && (
-        <div className="mt-5">
-          <Table aria-label={`${result.event} raw scores by test`}>
-            <TableCaption className="sr-only">
-              {result.event} test-by-test raw scores
-            </TableCaption>
-            <TableHeader>
-              <TableRow>
-                <TableHead
-                  scope="col"
-                  className="text-xs font-semibold text-muted-foreground"
-                >
-                  Test
-                </TableHead>
-                <TableHead
-                  scope="col"
-                  className="text-right text-xs font-semibold text-muted-foreground"
-                >
-                  Raw score
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {result.scores.map((row) => (
-                <TableRow key={row.test}>
-                  <TableCell className="py-2.5 font-medium whitespace-normal text-foreground">
-                    {row.test}
-                  </TableCell>
-                  <TableCell className="py-2.5 text-right font-medium text-foreground tabular-nums">
-                    {formatScore(row.raw)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-            <TableFooter>
-              <TableRow>
-                <TableCell className="py-2.5 font-semibold text-foreground">
-                  Raw Total
-                </TableCell>
-                <TableCell className="py-2.5 text-right font-bold text-primary tabular-nums">
-                  {formatScore(rawTotal)}
-                </TableCell>
-              </TableRow>
-            </TableFooter>
-          </Table>
-          <p className="mt-3 text-xs text-muted-foreground">
-            Raw scores per test. The official ranking
-            {rankingLabel !== null ? ` (${rankingLabel})` : ""} uses normalized
-            scores — see the official scoreboard.
-          </p>
-        </div>
-      )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <a
@@ -208,39 +116,6 @@ export function Results() {
                 />
               ))}
             </div>
-          </div>
-        )}
-
-        {MEMBER_LAB_AWARDS.length > 0 && (
-          <div className="rounded-2xl border border-border bg-surface-alt p-5 sm:p-7">
-            <div className="flex items-center gap-2">
-              <Award
-                className="size-5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <h3 className="text-lg font-bold text-foreground sm:text-xl">
-                Prior results of member labs
-              </h3>
-            </div>
-            <p className="mt-1.5 text-sm text-muted-foreground">
-              Results achieved by the participating labs before forming this
-              team.
-            </p>
-            <ul className="mt-4 divide-y divide-border">
-              {MEMBER_LAB_AWARDS.map((award) => (
-                <li
-                  key={award.event}
-                  className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                >
-                  <span className="text-sm font-medium text-foreground sm:text-[15px]">
-                    {award.event}
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold text-primary tabular-nums">
-                    {award.result}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </div>

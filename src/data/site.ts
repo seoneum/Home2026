@@ -8,13 +8,12 @@ export interface SiteConfig {
   youtube: string
   youtubeVideoId: "99DyjNcgdy8"
   robocupAtHome: string
-  lastUpdated: "2026-11-30"
 }
 
 export const SITE: SiteConfig = {
   name: "Inha-United@Home",
   tagline:
-    "RoboCup@Home team from Inha University · 4th place of 24 at RoboCup@Home 2026",
+    "RoboCup@Home team from Inha University · 4th place at RoboCup@Home 2026",
   email: "inharobocuphome@gmail.com",
   address: "Inha University, 100 Inha-ro, Michuhol-gu, Incheon, South Korea",
   tdpPath: "Inha_United_Team_Description_Paper.pdf",
@@ -22,7 +21,6 @@ export const SITE: SiteConfig = {
   youtube: "https://www.youtube.com/@Inha-United_Home",
   youtubeVideoId: "99DyjNcgdy8",
   robocupAtHome: "https://athome.robocup.org/",
-  lastUpdated: "2026-11-30",
 }
 
 export interface NavItem {
@@ -37,7 +35,6 @@ export const NAV: NavItem[] = [
   { label: "Results", id: "results" },
   { label: "People", id: "people" },
   { label: "Publication", id: "publication" },
-  { label: "Open Source", id: "open-source" },
   { label: "Media", id: "media" },
   { label: "Contact", id: "contact" },
 ]

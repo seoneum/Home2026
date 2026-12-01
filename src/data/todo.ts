@@ -26,6 +26,7 @@ export function collectTodos(): string[] {
     todos.push("2026년 논문 목록 없음 (src/data/publications.ts)")
   }
 
+  todos.push("2기 멤버 영문 이름·학위·사진 확인 (src/data/people.ts)")
   todos.push("2026 단체 사진(팀원+로봇) 필요")
 
   return todos

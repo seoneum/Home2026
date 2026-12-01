@@ -177,6 +177,56 @@ export const PEOPLE: Record<PersonId, Person> = {
       email: "jhjhjh0122@inha.edu",
     },
   },
+  "seoneum-kim": {
+    id: "seoneum-kim",
+    name: "Seon Uem Kim",
+    degree: null,
+    photo: null,
+    labId: null,
+    links: {
+      github: "https://github.com/seoneum",
+    },
+  },
+  "sohee-kim": {
+    id: "sohee-kim",
+    name: "Sohee Kim",
+    degree: null,
+    photo: null,
+    labId: null,
+    links: {
+      github: "https://github.com/kimsh039",
+    },
+  },
+  "doyeon-lee": {
+    id: "doyeon-lee",
+    name: "Doyeon Lee",
+    degree: null,
+    photo: null,
+    labId: null,
+    links: {
+      github: "https://github.com/idoyeon156-cloud",
+    },
+  },
+  "changhyun-son": {
+    id: "changhyun-son",
+    name: "Changhyun Son",
+    degree: null,
+    photo: null,
+    labId: null,
+    links: {
+      github: "https://github.com/Patrick-SCH03",
+    },
+  },
+  tahira: {
+    id: "tahira",
+    name: "Tahira",
+    degree: null,
+    photo: null,
+    labId: null,
+    links: {
+      github: "https://github.com/Taqi14-d",
+    },
+  },
 }
 
 export const PI_ORDER: PersonId[] = [
@@ -195,6 +245,11 @@ export const MEMBER_ORDER: PersonId[] = [
   "gunwoo-park",
   "wonhyuk-jung",
   "jihyun-han",
+  "seoneum-kim",
+  "sohee-kim",
+  "doyeon-lee",
+  "changhyun-son",
+  "tahira",
 ]
 
 export const TEAM_ROLES: { leader: PersonId; contact: PersonId | null } = {

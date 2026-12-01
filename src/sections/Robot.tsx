@@ -8,7 +8,6 @@ import {
   Users,
 } from "lucide-react"
 
-import GlareHover from "@/components/GlareHover"
 import { SectionHeading } from "@/components/site/SectionHeading"
 import {
   Table,
@@ -22,7 +21,6 @@ import {
 import { APPROACH_ITEMS, ROBOT_MEDIA, ROBOT_SPECS } from "@/data/robot"
 import { RBY1_URL } from "@/data/site"
 import { assetUrl } from "@/lib/asset"
-import { usePrefersReducedMotion } from "@/lib/media"
 
 function ApproachIcon({ id }: { id: string }) {
   switch (id) {
@@ -50,19 +48,6 @@ function ApproachIcon({ id }: { id: string }) {
 }
 
 export function Robot() {
-  const prefersReducedMotion = usePrefersReducedMotion()
-
-  const hardwareImage = (
-    <img
-      src={assetUrl(ROBOT_MEDIA.hardwarePhoto)}
-      alt={ROBOT_MEDIA.hardwareAlt}
-      loading="lazy"
-      width={1200}
-      height={900}
-      className="aspect-[4/3] w-full bg-white object-contain p-3 sm:p-4"
-    />
-  )
-
   return (
     <section id="robot" className="bg-surface-alt py-20 md:py-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 sm:px-6">
@@ -70,29 +55,16 @@ export function Robot() {
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <figure className="flex flex-col lg:col-span-6">
-            {prefersReducedMotion ? (
-              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
-                {hardwareImage}
-              </div>
-            ) : (
-              <GlareHover
-                mode="hover"
-                width="100%"
-                height="auto"
-                background="#ffffff"
-                borderRadius="1rem"
-                borderColor="var(--border)"
-                glareColor="#0078ff"
-                glareOpacity={0.18}
-                glareAngle={-35}
-                glareSize={28}
-                blendMode="normal"
-                rimGlint
-                className="w-full shadow-[0_6px_16px_rgba(0,0,0,0.08)]"
-              >
-                {hardwareImage}
-              </GlareHover>
-            )}
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
+              <img
+                src={assetUrl(ROBOT_MEDIA.hardwarePhoto)}
+                alt={ROBOT_MEDIA.hardwareAlt}
+                loading="lazy"
+                width={1200}
+                height={900}
+                className="aspect-[4/3] w-full bg-white object-contain p-3 sm:p-4"
+              />
+            </div>
 
             <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-sm">
               <span className="font-semibold text-foreground">
